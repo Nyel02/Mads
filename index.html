@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madelyn & Danielle — A Love Story</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Dancing Script', cursive; /* Elegant cursive font */
+            background: linear-gradient(135deg, #ffcccc, #ff6666); /* Soft pink to red gradient */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            position: relative;
+            scroll-behavior: smooth; /* Smooth scrolling */
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff69b4;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        header {
+            text-align: center;
+            font-size: 3em;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
+            to { text-shadow: 0 0 20px rgba(255, 255, 255, 1); }
+        }
+
+        .envelope {
+            width: 400px;
+            height: 300px;
+            background: #fff;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: #ff69b4;
+            clip-path: polygon(0 0, 100% 0, 50% 50%);
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            right: 10px;
+            height: 2px;
+            background: #000;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            text-align: center;
+            font-size: 1.5em;
+            color: #333;
+            animation: fadeIn 0.5s;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .photo-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.photo {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 30%;
+  animation: slideIn 1s ease-out forwards;
+  opacity: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect (optional, adds a romantic touch 💕) */
+.photo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 51, 102, 0.5);
+}
+
+/* Animation timing for each photo */
+.photo:nth-child(1) { animation-delay: 0.5s; }
+.photo:nth-child(2) { animation-delay: 1s; }
+.photo:nth-child(3) { animation-delay: 1.5s; }
+.photo:nth-child(4) { animation-delay: 2s; }
+.photo:nth-child(5) { animation-delay: 2.5s; }
+.photo:nth-child(6) { animation-delay: 3s; }
+.photo:nth-child(7) { animation-delay: 3.5s; }
+.photo:nth-child(8) { animation-delay: 4s; }
+.photo:nth-child(9) { animation-delay: 4.5s; }
+.photo:nth-child(10) { animation-delay: 5s; }
+
+
+
+@keyframes slideIn {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 1.2em;
+            color: #fff;
+        }
+
+        /* Background text */
+        .background-text {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10em;
+            color: rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
+            pointer-events: none; /* Prevent interaction */
+            transition: opacity 0.5s ease;
+            opacity: 0; /* Start hidden */
+        }
+
+        /* Show background text on scroll */
+        .background-text.visible {
+            opacity: 1; /* Fade in */
+        }
+
+        /* Navigation dots for sections */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            margin: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background: #fff;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header { font-size: 2em; }
+            .modal-content { font-size: 1.2em; }
+            .photo { width: 150px; height: 150px; }
+            .envelope { width: 150px; height: 120px; }
+            .background-text { font-size: 5em; } /* Smaller text on mobile */
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div class="heart" style="left: 10%; top: 20%;">💖</div>
+    <div class="heart" style="left: 20%; top: 50%;">💕</div>
+    <div class="heart" style="left: 70%; top: 30%;">❤️</div>
+    <div class="heart" style="left: 60%; top: 60%;">😘</div>
+    <div class="heart" style="left: 80%; top: 70%;">💗</div>
+    <div class="heart" style="left: 50%; top: 10%;">💓</div>
+    <div class="heart" style="left: 30%; top: 80%;">💘</div>
+
+    <!-- Background text -->
+    <div class="background-text" id="backgroundText">Madelyn & Danielle</div>
+    
+
+    <!-- Navigation dots -->
+    <div class="nav-dots">
+        <div class="dot active" onclick="scrollToSection(0)"></div>
+        <div class="dot" onclick="scrollToSection(1)"></div>
+        <div class="dot" onclick="scrollToSection(2)"></div>
+        <div class="dot" onclick="scrollToSection(3)"></div>
+    </div>
+
+    <!-- Section 1: Introduction -->
+    <section id="intro">
+        <header>
+            Madelyn & Danielle
+        </header>
+        <p style="color: #fff; font-size: 1.2em;">Scroll down to discover something...</p>
+        <p style="color: #fff; font-size: 1.2em;">Please Play The Music..</p>
+        <p style="color: #fff; font-size: 1.2em;">👇👇👇</p>
+
+        <audio controls>
+        <source src="kusapiling.mp3" type="audio/mpeg">
+        </audio>
+
+        <h1 style="color: #fff; font-size: 1.2em;">Baby syempre po una sa lahat sorry po sa lahat lahat lahat ng nagawa ko po
+            baby kung alam mo lang po kung gaano kita kamahal po at kung gaano kita kamiss po
+             every night po I pray na sana po bumalik po tayo sa dati
+              baby I promise po na babaguhin ko po ang lahat lahat para sayo po
+               para sa atin po baby. I love you so much Madelyn. 
+               Please po forgive me and give me another chance po.
+               papakita ko po sayo lahat lahat at magiging masaya po tayo
+                tulad ng dati po baby bibigay ko po sayo lahat lahat ng assurance na
+                 kailangan mo po baby. mahal na mahal po kita baby, and i love you so much po
+               Miss na miss na kita baby. Namimis ko na din po na tawagin mo akong 
+               baby and mga respond mo po sa i love you more mo sakin. sorry po talaga sa lahat
+
+        </h1>
+
+    </section>
+
+
+    <!-- Section 2: The Love Letter -->
+    <section id="letter">
+        <h2 style="color: #fff; margin-bottom: 20px;">A Letter from the Heart</h2>
+            <div 
+            class="envelope" onclick="openModal()">
+            </div>
+    </section>
+
+    <!-- Section 3: Photo Gallery -->
+    <section id="gallery">
+        <h1 style="color: #fff; margin-bottom: 20px;">Our Pictures</h1>
+        <h3 style="color: #fff;">Sorry po sa Picture ayan lang po nahanap ko sayang po maganda sana picture na mag ka Video call tayo</h3>
+        <div class="photo-gallery">
+            <!-- Placeholder images; replace with actual uploaded photos -->
+            <img src="one.jpg" alt="Photo 1" class="photo">
+            <img src="two.jpg" alt="Photo 2" class="photo">
+            <img src="three.jpg" alt="Photo 3" class="photo">
+            <img src="four.jpg" alt="Photo 4" class="photo">
+            <img src="five.jpg" alt="Photo 5" class="photo">
+            <img src="nine.jpg" alt="Photo 9" class="photo">
+            <img src="10.jpg" alt="Photo 10" class="photo">
+            <img src="eight.png" alt="Photo 8" class="photo">
+            <img src="six.jpg" alt="Photo 6" class="photo">
+            <img src="seven.png" alt="Photo 7" class="photo">
+           
+        </div>
+    </section>
+
+    <!-- Section 4: Footer -->
+    <section id="end">
+        <footer>
+            Forever yours, Danielle 💕
+        </footer>
+        <footer>
+            Made with ❤️ and lots of love💕💕
+        </footer>
+    </section>
+
+    <!-- Modal for the letter -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <p>
+                Holla (Baby) Madelyn, I love you so much. Sa toto lang
+                sorry po for everything that hurt you po baby.
+                 You mean the world to me. Please come
+                  back po balik po tayo sa dati, gagawin ko po lahat lahat para 
+                  po bumalik po tayo sa dati at gagawin ko po lahat lahat for you po — 
+                  I promise to love you better
+                  every single day. I Love You So Much Baby mauhhhhh😘💖💕💕
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript to generate more floating hearts dynamically
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+
+        setInterval(createHeart, 2000); // Add a new heart every 2 seconds
+
+        // Modal functions
+        function openModal() {
+            document.getElementById('myModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('myModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('myModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Scroll to section function
+        function scrollToSection(index) {
+            const sections = document.querySelectorAll('section');
+            sections[index].scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update active dot on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const dots = document.querySelectorAll('.dot');
+            let current = 0;
+            sections.forEach((section, index) => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                    current = index;
+                }
+            });
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === current) {
+                    dot.classList.add('active');
+                }
+            });
+
+            // Show background text on scroll
+            const backgroundText = document.getElementById('backgroundText');
+            if (window.scrollY > 100) { // Adjust the scroll position as needed
+                backgroundText.classList.add('visible');
+            } else {
+                backgroundText.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>
